@@ -1,5 +1,6 @@
 package com.alimapps.senbombardir.ui.screen.add.game
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -114,6 +115,8 @@ private fun AddGameScreenContent(
     var showColorsBottomSheet by remember { mutableStateOf(false) }
     var showRulesBottomSheet by remember { mutableStateOf(false) }
     var showTimeInfoDialog by remember { mutableStateOf(false) }
+
+    BackHandler { onAction(AddGameAction.CloseScreen) }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { effect ->

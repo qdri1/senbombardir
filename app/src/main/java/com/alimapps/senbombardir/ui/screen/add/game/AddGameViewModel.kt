@@ -129,11 +129,17 @@ class AddGameViewModel(
     init {
         _screenStateType.value = if (gameId == null) ScreenStateType.Add else ScreenStateType.Update
         fetchGame()
+        if (gameId == null) analytics.track(AnalyticsEvent.ADD_GAME_OPENED)
     }
 
     fun action(action: AddGameAction) {
         when (action) {
-            is AddGameAction.CloseScreen -> setEffectSafely(AddGameEffect.CloseScreen)
+            is AddGameAction.CloseScreen -> {
+                if (screenStateType.value == ScreenStateType.Add) {
+                    analytics.track(AnalyticsEvent.ADD_GAME_CLOSED)
+                }
+                setEffectSafely(AddGameEffect.CloseScreen)
+            }
             is AddGameAction.OnGameTextValueChanged -> _gameNameFieldState.value = action.value
             is AddGameAction.OnTimeTextValueChanged -> _timeInMinuteFieldState.value = action.value
             is AddGameAction.OnPitchSurfaceSelected -> _pitchSurfaceState.value = action.pitchSurface
@@ -537,11 +543,14 @@ class AddGameViewModel(
 
     private fun checkRequiredFields(): Boolean {
         when {
-            gameNameFieldState.value.isEmpty() -> R.string.game_name_empty_text
-            timeInMinuteFieldState.value.isEmpty() -> R.string.game_time_empty_text
-            teamNameFields.any { it.value.isEmpty() } -> R.string.team_name_empty_text
+            gameNameFieldState.value.isEmpty() -> R.string.game_name_empty_text to "game_name"
+            timeInMinuteFieldState.value.isEmpty() -> R.string.game_time_empty_text to "time"
+            teamNameFields.any { it.value.isEmpty() } -> R.string.team_name_empty_text to "team_name"
             else -> null
-        }?.let { stringRes ->
+        }?.let { (stringRes, field) ->
+            if (screenStateType.value == ScreenStateType.Add) {
+                analytics.track(AnalyticsEvent.ADD_GAME_VALIDATION_FAILED, AnalyticsParam.REASON to field)
+            }
             setEffectSafely(AddGameEffect.ShowSnackbar(stringRes))
             return false
         }

@@ -1,6 +1,8 @@
 package com.alimapps.senbombardir.utils.analytics
 
 import android.app.Application
+import android.content.Context
+import android.provider.Settings
 import com.alimapps.senbombardir.domain.model.ActivationPlan
 import com.alimapps.senbombardir.domain.model.BillingType
 import com.amplitude.android.Amplitude
@@ -18,6 +20,9 @@ private const val AMPLITUDE_API_KEY = "e02088d75933e61d44da927f590b7edb"
 class Analytics(application: Application) {
 
     private val amplitude = Amplitude(AMPLITUDE_API_KEY, application) {
+        // Google Play pre-launch report runs every release on Firebase Test Lab devices (US),
+        // which can't buy anything and pollute funnels with fake purchase_failed. Don't send their events.
+        optOut = isFirebaseTestLab(application)
         autocapture = autocaptureOptions {
             +sessions       // session_start / session_end — for retention
             +appLifecycles  // Application Installed / Updated / Opened / Backgrounded
@@ -53,6 +58,11 @@ class Analytics(application: Application) {
     }
 }
 
+/** True on Firebase Test Lab devices, including the Google Play pre-launch report robots. */
+private fun isFirebaseTestLab(context: Context): Boolean =
+    runCatching { Settings.System.getString(context.contentResolver, "firebase.test.lab") == "true" }
+        .getOrDefault(false)
+
 object AnalyticsEvent {
     // Onboarding
     const val ONBOARDING_STARTED = "onboarding_started"
@@ -63,6 +73,10 @@ object AnalyticsEvent {
     const val NOTIFICATION_PERMISSION_RESULT = "notification_permission_result"
 
     // Games
+    /** Add-game form: opened / blocked by an empty required field / closed without creating. */
+    const val ADD_GAME_OPENED = "add_game_opened"
+    const val ADD_GAME_VALIDATION_FAILED = "add_game_validation_failed"
+    const val ADD_GAME_CLOSED = "add_game_closed"
     const val GAME_CREATED = "game_created"
     const val GAME_OPENED = "game_opened"
     const val MATCH_STARTED = "match_started"
