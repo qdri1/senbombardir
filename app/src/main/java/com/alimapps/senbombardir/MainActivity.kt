@@ -11,6 +11,8 @@ import android.os.LocaleList
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import android.graphics.Color
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -73,7 +75,10 @@ class MainActivity : ComponentActivity() {
         val isFirstLaunch = savedInstanceState == null
         keepSystemSplash = isFirstLaunch
         installSplashScreen().setKeepOnScreenCondition { keepSystemSplash }
-        enableEdgeToEdge()
+        enableEdgeToEdge(navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
         super.onCreate(savedInstanceState)
         RemoteConfig.configureAndActivate()
         val selectedLanguage = languageRepository.getSelectedLanguage()

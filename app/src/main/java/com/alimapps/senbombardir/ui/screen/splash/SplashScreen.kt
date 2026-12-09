@@ -31,8 +31,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -167,12 +165,13 @@ fun SplashScreen(
                 modifier = Modifier
                     .size(128.dp)
                     .graphicsLayer {
-                        alpha = logoAlpha.value
                         scaleX = logoScale.value
                         scaleY = logoScale.value
+                        shadowElevation = 16.dp.toPx() * logoAlpha.value * logoAlpha.value
+                        shape = RoundedCornerShape(30.dp)
+                        clip = true
                     }
-                    .shadow(elevation = 16.dp, shape = RoundedCornerShape(30.dp))
-                    .clip(RoundedCornerShape(30.dp)),
+                    .graphicsLayer { alpha = logoAlpha.value },
             )
             Text(
                 text = slogan,
