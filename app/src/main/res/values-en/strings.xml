@@ -447,6 +447,7 @@
     <string name="language_request_thanks">Thank you! We will consider your request.</string>
     <!-- Defaults for an empty add-game form: game name with today's date, team name by its color -->
     <string name="game_default_name">Game %1$s</string>
+    <string name="player_default_name">%1$s Player</string>
     <string name="team_color_red">Reds</string>
     <string name="team_color_blue">Blues</string>
     <string name="team_color_green">Greens</string>

@@ -450,6 +450,7 @@
     <string name="language_request_thanks">Рақмет! Сұрауыңызды ескереміз.</string>
     <!-- Defaults for an empty add-game form: game name with today's date, team name by its color -->
     <string name="game_default_name">Ойын, %1$s</string>
+    <string name="player_default_name">%1$s Ойыншы</string>
     <string name="team_color_red">Қызылдар</string>
     <string name="team_color_blue">Көктер</string>
     <string name="team_color_green">Жасылдар</string>

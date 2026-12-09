@@ -155,7 +155,7 @@ class AddGameViewModel(
             is AddGameAction.OnPlayerNameValueChanged -> onPlayerNameValueChanged(action.tabIndex, action.fieldIndex, action.value)
             is AddGameAction.OnPlayerNumberValueChanged -> onPlayerNumberValueChanged(action.tabIndex, action.fieldIndex, action.value)
             is AddGameAction.OnAddPlayerClicked -> addPlayerFieldToTab(action.tabIndex)
-            is AddGameAction.OnFinishClicked -> onFinishClicked(action.defaultGameName, action.defaultTeamNames)
+            is AddGameAction.OnFinishClicked -> onFinishClicked(action.defaultGameName, action.defaultTeamNames, action.defaultPlayerNameFormat)
         }
     }
 
@@ -247,9 +247,13 @@ class AddGameViewModel(
         playersNumberFields[tabIndex].add(String.empty)
     }
 
-    private fun onFinishClicked(defaultGameName: String, defaultTeamNames: List<String>) = viewModelScope.launch {
+    private fun onFinishClicked(
+        defaultGameName: String,
+        defaultTeamNames: List<String>,
+        defaultPlayerNameFormat: String,
+    ) = viewModelScope.launch {
         if (screenStateType.value == ScreenStateType.Add) {
-            applyDefaults(defaultGameName, defaultTeamNames)
+            applyDefaults(defaultGameName, defaultTeamNames, defaultPlayerNameFormat)
         }
         if (checkRequiredFields().not()) {
             return@launch
@@ -261,7 +265,7 @@ class AddGameViewModel(
         }
     }
 
-    private fun applyDefaults(defaultGameName: String, defaultTeamNames: List<String>) {
+    private fun applyDefaults(defaultGameName: String, defaultTeamNames: List<String>, defaultPlayerNameFormat: String) {
         if (gameNameFieldState.value.isBlank()) {
             _gameNameFieldState.value = defaultGameName
             usedDefaults = true
@@ -276,6 +280,19 @@ class AddGameViewModel(
                     field.value = it
                     usedDefaults = true
                 }
+            }
+        }
+        playersTextFields.forEachIndexed { index, players ->
+            if (players.none { it.isNotBlank() }) {
+                val teamName = teamNameFields.getOrNull(index)?.value?.trim().orEmpty()
+                val playerName = defaultPlayerNameFormat.format(teamName)
+                if (players.isEmpty()) {
+                    players.add(playerName)
+                    playersNumberFields.getOrNull(index)?.add(String.empty)
+                } else {
+                    players[0] = playerName
+                }
+                usedDefaults = true
             }
         }
     }

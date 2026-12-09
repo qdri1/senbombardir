@@ -174,6 +174,7 @@ private fun AddGameScreenContent(
                         AddGameAction.OnFinishClicked(
                             defaultGameName = defaultGameName(context),
                             defaultTeamNames = defaultTeamNames(context, viewModel.teamColors.map { it.value }),
+                            defaultPlayerNameFormat = context.getString(R.string.player_default_name),
                         )
                     )
                 }) {
