@@ -222,16 +222,6 @@ private fun PaywallContent(
                     onClick = { onAction(ActivationAction.OnActivationPlanItemClicked(ActivationPlan.Yearly)) },
                 )
                 PaywallPlanCard(
-                    title = stringResource(R.string.activation_plan_3),
-                    subtitle = stringResource(R.string.activation_plan_desc_lifetime),
-                    price = uiState.unlimitedPrice,
-                    period = stringResource(R.string.paywall_period_forever),
-                    badge = stringResource(R.string.paywall_badge_one_time),
-                    badgeHighlighted = false,
-                    selected = selectedPlan == ActivationPlan.Unlimited,
-                    onClick = { onAction(ActivationAction.OnActivationPlanItemClicked(ActivationPlan.Unlimited)) },
-                )
-                PaywallPlanCard(
                     title = stringResource(R.string.activation_plan_1),
                     subtitle = stringResource(R.string.activation_plan_desc_subscribe),
                     price = uiState.monthlyPrice,
@@ -242,13 +232,25 @@ private fun PaywallContent(
                 if (showOneDay) {
                     PaywallPlanCard(
                         title = stringResource(R.string.activation_plan_4),
-                        subtitle = stringResource(R.string.activation_plan_desc_lifetime),
+                        subtitle = if (uiState.isFromLimit) {
+                            stringResource(R.string.paywall_desc_one_day)
+                        } else {
+                            stringResource(R.string.activation_plan_desc_lifetime)
+                        },
                         price = uiState.onedayPrice,
                         period = stringResource(R.string.paywall_period_day),
                         selected = selectedPlan == ActivationPlan.OneDay,
                         onClick = { onAction(ActivationAction.OnActivationPlanItemClicked(ActivationPlan.OneDay)) },
                     )
                 }
+                PaywallPlanCard(
+                    title = stringResource(R.string.activation_plan_3),
+                    subtitle = stringResource(R.string.activation_plan_desc_lifetime),
+                    price = uiState.unlimitedPrice,
+                    period = stringResource(R.string.paywall_period_forever),
+                    selected = selectedPlan == ActivationPlan.Unlimited,
+                    onClick = { onAction(ActivationAction.OnActivationPlanItemClicked(ActivationPlan.Unlimited)) },
+                )
 
                 Text(
                     text = stringResource(R.string.activation_text_title),

@@ -13,4 +13,5 @@ data class ActivationUiState(
     val onedayExpirationDate: Long? = null,
     val subscriptionPlan: ActivationPlan? = null,
     val isPurchasing: Boolean = false,
+    val isFromLimit: Boolean = false,
 )

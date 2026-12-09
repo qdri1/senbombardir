@@ -27,14 +27,16 @@ class ActivationViewModel(
 ) : ViewModel() {
 
     private var isPaywallViewTracked = false
+    private val isFromLimit: Boolean = source == AnalyticsSource.LIMIT || source == AnalyticsSource.LIMIT_AUTO
 
     private val _uiState = MutableStateFlow(
         ActivationUiState(
-            selectedPlan = if (source == AnalyticsSource.LIMIT || source == AnalyticsSource.LIMIT_AUTO) {
+            selectedPlan = if (isFromLimit) {
                 ActivationPlan.OneDay
             } else {
                 ActivationPlan.Yearly
-            }
+            },
+            isFromLimit = isFromLimit,
         )
     )
     val uiState: StateFlow<ActivationUiState> = _uiState
