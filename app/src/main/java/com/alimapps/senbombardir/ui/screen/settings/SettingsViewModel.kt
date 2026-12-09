@@ -40,8 +40,14 @@ class SettingsViewModel(
     private fun onSettingsItemClicked(item: SettingsItemType) {
         when (item) {
             SettingsItemType.Language -> setEffectSafely(SettingsEffect.ShowSelectLanguage)
-            SettingsItemType.Share -> setEffectSafely(SettingsEffect.Share)
-            SettingsItemType.Evaluate -> setEffectSafely(SettingsEffect.OpenPlayMarket)
+            SettingsItemType.Share -> {
+                analytics.track(AnalyticsEvent.SHARE_TAPPED)
+                setEffectSafely(SettingsEffect.Share)
+            }
+            SettingsItemType.Evaluate -> {
+                analytics.track(AnalyticsEvent.RATE_TAPPED)
+                setEffectSafely(SettingsEffect.OpenPlayMarket)
+            }
             SettingsItemType.Activation -> setEffectSafely(SettingsEffect.OpenActivationScreen)
         }
     }

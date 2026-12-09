@@ -98,6 +98,10 @@ object AnalyticsEvent {
     const val RESTORE_PURCHASES_TAPPED = "restore_purchases_tapped"
     const val MANAGE_SUBSCRIPTION_TAPPED = "manage_subscription_tapped"
 
+    // Settings
+    const val SHARE_TAPPED = "share_tapped"
+    const val RATE_TAPPED = "rate_tapped"
+
     // Secret activation code (7 taps on the version in Settings). The code itself is never sent.
     const val ACTIVATION_CODE_DIALOG_OPENED = "activation_code_dialog_opened"
     const val ACTIVATION_CODE_SUBMITTED = "activation_code_submitted"
@@ -144,7 +148,7 @@ object AnalyticsSource {
 
 private object UserProperty {
     const val BILLING_TYPE = "billing_type"
-    const val LANGUAGE = "language"
+    const val LANGUAGE = "app_language"
     const val ONBOARDING_COMPLETED = "onboarding_completed"
     const val SECRET_ACTIVATED = "secret_activated"
 }
