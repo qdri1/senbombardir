@@ -444,4 +444,15 @@
     <string name="language_request_send">Отправить</string>
     <string name="language_request_cancel">Отмена</string>
     <string name="language_request_thanks">Спасибо! Мы учтём ваш запрос.</string>
+    <!-- Defaults for an empty add-game form: game name with today's date, team name by its color -->
+    <string name="game_default_name">Игра %1$s</string>
+    <string name="team_color_red">Красные</string>
+    <string name="team_color_blue">Синие</string>
+    <string name="team_color_green">Зелёные</string>
+    <string name="team_color_light_green">Салатовые</string>
+    <string name="team_color_orange">Оранжевые</string>
+    <string name="team_color_yellow">Жёлтые</string>
+    <string name="team_color_black">Чёрные</string>
+    <string name="team_color_white">Белые</string>
+    <string name="team_color_grey">Серые</string>
 </resources>

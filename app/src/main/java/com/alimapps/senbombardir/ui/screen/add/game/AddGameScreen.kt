@@ -1,6 +1,8 @@
 package com.alimapps.senbombardir.ui.screen.add.game
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -74,6 +76,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import java.text.SimpleDateFormat
+import java.util.Date
 import com.alimapps.senbombardir.R
 import com.alimapps.senbombardir.ui.model.types.GameFormat
 import com.alimapps.senbombardir.ui.model.types.GameRule
@@ -165,7 +169,14 @@ private fun AddGameScreenContent(
                         .weight(1f)
                         .padding(horizontal = 16.dp),
                 )
-                TextButton(onClick = { onAction(AddGameAction.OnFinishClicked) }) {
+                TextButton(onClick = {
+                    onAction(
+                        AddGameAction.OnFinishClicked(
+                            defaultGameName = defaultGameName(context),
+                            defaultTeamNames = defaultTeamNames(context, viewModel.teamColors.map { it.value }),
+                        )
+                    )
+                }) {
                     Text(
                         text = stringResource(R.string.done),
                         style = MaterialTheme.typography.bodyLarge,
@@ -188,6 +199,7 @@ private fun AddGameScreenContent(
                 value = viewModel.gameNameFieldState.value,
                 onValueChange = { value -> onAction(AddGameAction.OnGameTextValueChanged(value)) },
                 hint = stringResource(id = R.string.game_name),
+                placeholder = if (viewModel.screenStateType.value == ScreenStateType.Add) defaultGameName(context) else null,
                 imeAction = ImeAction.Next,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -204,6 +216,7 @@ private fun AddGameScreenContent(
                     value = viewModel.timeInMinuteFieldState.value,
                     onValueChange = { value -> onAction(AddGameAction.OnTimeTextValueChanged(value)) },
                     hint = stringResource(id = R.string.game_time),
+                    placeholder = if (viewModel.screenStateType.value == ScreenStateType.Add) DEFAULT_TIME_IN_MINUTES.toString() else null,
                     keyboardType = KeyboardType.Decimal,
                     imeAction = ImeAction.Done,
                     modifier = Modifier.weight(1f)
@@ -544,6 +557,12 @@ fun TabContent(
     val tabIndex = viewModel.selectedTeamTabIndex.value
     val tabTeamNameFieldValue = viewModel.teamNameFields[tabIndex]
     val tabTeamColor = viewModel.teamColors[tabIndex]
+    val context = LocalContext.current
+    val tabTeamNamePlaceholder = if (viewModel.screenStateType.value == ScreenStateType.Add) {
+        defaultTeamNames(context, viewModel.teamColors.map { it.value }).getOrNull(tabIndex)
+    } else {
+        null
+    }
     val tabPlayersTextFields = viewModel.playersTextFields[tabIndex]
     val tabPlayersNumberFields = viewModel.playersNumberFields[tabIndex]
 
@@ -578,6 +597,7 @@ fun TabContent(
                 value = tabTeamNameFieldValue.value,
                 onValueChange = { value -> onAction(AddGameAction.OnTeamNameValueChanged(tabIndex, value)) },
                 hint = stringResource(id = R.string.team_name),
+                placeholder = tabTeamNamePlaceholder,
                 imeAction = if (playersCount > 0) ImeAction.Next else ImeAction.Done,
                 onNext = { playerNameFocusRequesters.firstOrNull()?.requestFocus() ?: focusManager.clearFocus() },
                 modifier = Modifier.fillMaxWidth()
@@ -721,6 +741,7 @@ private fun TextFieldWidget(
     value: String,
     onValueChange: (String) -> Unit,
     hint: String,
+    placeholder: String? = null,
     isTrailingIconNeed: Boolean = true,
     keyboardType: KeyboardType = KeyboardType.Unspecified,
     imeAction: ImeAction = ImeAction.Default,
@@ -752,6 +773,15 @@ private fun TextFieldWidget(
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
             )
+        },
+        placeholder = placeholder?.let {
+            {
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         },
         trailingIcon = if (isTrailingIconNeed) {
             {
@@ -795,6 +825,37 @@ private fun TextFieldWidget(
             isFocused = focusState.isFocused
         },
     )
+}
+
+/** Default game name, e.g. "Игра 9 декабря", in the app's language. */
+private fun defaultGameName(context: Context): String {
+    val locale = context.resources.configuration.locales[0]
+    val date = SimpleDateFormat("d MMMM", locale).format(Date())
+    return context.getString(R.string.game_default_name, date)
+}
+
+/** Each team is named by its color ("Красные"); a repeated color gets a number ("Красные 2"). */
+private fun defaultTeamNames(context: Context, colors: List<TeamColor>): List<String> {
+    val seen = mutableMapOf<String, Int>()
+    return colors.map { color ->
+        val name = context.getString(color.defaultNameRes())
+        val count = (seen[name] ?: 0) + 1
+        seen[name] = count
+        if (count == 1) name else "$name $count"
+    }
+}
+
+@StringRes
+private fun TeamColor.defaultNameRes(): Int = when (this) {
+    TeamColor.Red -> R.string.team_color_red
+    TeamColor.Blue -> R.string.team_color_blue
+    TeamColor.Green -> R.string.team_color_green
+    TeamColor.LightGreen -> R.string.team_color_light_green
+    TeamColor.Orange -> R.string.team_color_orange
+    TeamColor.Yellow -> R.string.team_color_yellow
+    TeamColor.Black -> R.string.team_color_black
+    TeamColor.White -> R.string.team_color_white
+    TeamColor.Grey -> R.string.team_color_grey
 }
 
 private fun currentGameRules(gameRule: GameRule?): List<GameRule> = when (gameRule) {

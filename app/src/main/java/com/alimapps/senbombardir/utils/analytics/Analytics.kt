@@ -114,6 +114,7 @@ object AnalyticsParam {
     const val MATCH_MINUTES = "match_minutes"
     const val RULE = "rule"
     const val PITCH_SURFACE = "pitch_surface"
+    const val USED_DEFAULTS = "used_defaults"
     const val MATCHES_PLAYED = "matches_played"
     const val MATCH_NUMBER = "match_number"
     const val RESULT = "result"

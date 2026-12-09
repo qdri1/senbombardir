@@ -446,4 +446,15 @@
     <string name="language_request_send">Send</string>
     <string name="language_request_cancel">Cancel</string>
     <string name="language_request_thanks">Thank you! We will consider your request.</string>
+    <!-- Defaults for an empty add-game form: game name with today's date, team name by its color -->
+    <string name="game_default_name">Game %1$s</string>
+    <string name="team_color_red">Reds</string>
+    <string name="team_color_blue">Blues</string>
+    <string name="team_color_green">Greens</string>
+    <string name="team_color_light_green">Light Greens</string>
+    <string name="team_color_orange">Oranges</string>
+    <string name="team_color_yellow">Yellows</string>
+    <string name="team_color_black">Blacks</string>
+    <string name="team_color_white">Whites</string>
+    <string name="team_color_grey">Greys</string>
 </resources>

@@ -49,7 +49,7 @@ import com.alimapps.senbombardir.utils.analytics.AnalyticsParam
 import com.alimapps.senbombardir.utils.analytics.analyticsValue
 import kotlinx.coroutines.launch
 
-private const val DEFAULT_TIME_IN_MINUTES = 7
+internal const val DEFAULT_TIME_IN_MINUTES = 7
 private const val DEFAULT_TAB_INDEX = 0
 
 enum class ScreenStateType {
@@ -66,6 +66,8 @@ class AddGameViewModel(
     private val playerHistoryRepository: PlayerHistoryRepository,
     private val analytics: Analytics,
 ) : ViewModel() {
+
+    private var usedDefaults = false
 
     private val _screenStateType = mutableStateOf(ScreenStateType.Add)
     val screenStateType: State<ScreenStateType> = _screenStateType
@@ -153,7 +155,7 @@ class AddGameViewModel(
             is AddGameAction.OnPlayerNameValueChanged -> onPlayerNameValueChanged(action.tabIndex, action.fieldIndex, action.value)
             is AddGameAction.OnPlayerNumberValueChanged -> onPlayerNumberValueChanged(action.tabIndex, action.fieldIndex, action.value)
             is AddGameAction.OnAddPlayerClicked -> addPlayerFieldToTab(action.tabIndex)
-            is AddGameAction.OnFinishClicked -> onFinishClicked()
+            is AddGameAction.OnFinishClicked -> onFinishClicked(action.defaultGameName, action.defaultTeamNames)
         }
     }
 
@@ -245,7 +247,10 @@ class AddGameViewModel(
         playersNumberFields[tabIndex].add(String.empty)
     }
 
-    private fun onFinishClicked() = viewModelScope.launch {
+    private fun onFinishClicked(defaultGameName: String, defaultTeamNames: List<String>) = viewModelScope.launch {
+        if (screenStateType.value == ScreenStateType.Add) {
+            applyDefaults(defaultGameName, defaultTeamNames)
+        }
         if (checkRequiredFields().not()) {
             return@launch
         }
@@ -253,6 +258,25 @@ class AddGameViewModel(
         when (screenStateType.value) {
             ScreenStateType.Add -> addGame()
             ScreenStateType.Update -> updateGame()
+        }
+    }
+
+    private fun applyDefaults(defaultGameName: String, defaultTeamNames: List<String>) {
+        if (gameNameFieldState.value.isBlank()) {
+            _gameNameFieldState.value = defaultGameName
+            usedDefaults = true
+        }
+        if (timeInMinuteFieldState.value.isBlank()) {
+            _timeInMinuteFieldState.value = DEFAULT_TIME_IN_MINUTES.toString()
+            usedDefaults = true
+        }
+        teamNameFields.forEachIndexed { index, field ->
+            if (field.value.isBlank()) {
+                defaultTeamNames.getOrNull(index)?.let {
+                    field.value = it
+                    usedDefaults = true
+                }
+            }
         }
     }
 
@@ -345,6 +369,7 @@ class AddGameViewModel(
             AnalyticsParam.MATCH_MINUTES to gameModel.timeInMinutes,
             AnalyticsParam.RULE to rule.lowercase(),
             AnalyticsParam.PITCH_SURFACE to pitchSurfaceState.value.analyticsValue,
+            AnalyticsParam.USED_DEFAULTS to usedDefaults,
         )
 
         setEffect(AddGameEffect.CloseScreen)

@@ -449,4 +449,15 @@
     <string name="language_request_send">Жіберу</string>
     <string name="language_request_cancel">Бас тарту</string>
     <string name="language_request_thanks">Рақмет! Сұрауыңызды ескереміз.</string>
+    <!-- Defaults for an empty add-game form: game name with today's date, team name by its color -->
+    <string name="game_default_name">Ойын, %1$s</string>
+    <string name="team_color_red">Қызылдар</string>
+    <string name="team_color_blue">Көктер</string>
+    <string name="team_color_green">Жасылдар</string>
+    <string name="team_color_light_green">Ашық жасылдар</string>
+    <string name="team_color_orange">Қызғылт сарылар</string>
+    <string name="team_color_yellow">Сарылар</string>
+    <string name="team_color_black">Қаралар</string>
+    <string name="team_color_white">Ақтар</string>
+    <string name="team_color_grey">Сұрлар</string>
 </resources>

@@ -21,5 +21,5 @@ sealed interface AddGameAction {
     class OnPlayerNameValueChanged(val tabIndex: Int, val fieldIndex: Int, val value: String) : AddGameAction
     class OnPlayerNumberValueChanged(val tabIndex: Int, val fieldIndex: Int, val value: String) : AddGameAction
     class OnAddPlayerClicked(val tabIndex: Int) : AddGameAction
-    data object OnFinishClicked : AddGameAction
+    class OnFinishClicked(val defaultGameName: String, val defaultTeamNames: List<String>) : AddGameAction
 }
