@@ -66,6 +66,7 @@ import com.alimapps.senbombardir.utils.empty
 import com.alimapps.senbombardir.utils.orDefault
 import com.alimapps.senbombardir.utils.toMillis
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,6 +82,9 @@ import com.alimapps.senbombardir.utils.analytics.analyticsValue
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
+import kotlin.time.Duration.Companion.milliseconds
+
+private const val LIMIT_PAYWALL_DELAY_MS = 500L
 
 class GameViewModel(
     val gameId: Long,
@@ -101,6 +105,7 @@ class GameViewModel(
 
     private var isGameOpenedTracked = false
     private var isLimitReachedTracked = false
+    private var isBillingStateInitialized = false
 
     private val _uiState = MutableStateFlow(GameUiState())
     val uiState: StateFlow<GameUiState> = _uiState
@@ -372,6 +377,7 @@ class GameViewModel(
     }
 
     private fun setBillingType() {
+        val wasLimited = uiState.value.uiLimited
         val billingType = billingRepository.getCurrentBillingType()
         val teamQuantity = uiState.value.gameUiModel?.teamQuantity
         val gameCount = uiState.value.liveGameUiModel?.gameCount ?: 0
@@ -396,6 +402,20 @@ class GameViewModel(
                 AnalyticsEvent.LIMIT_REACHED,
                 AnalyticsParam.MATCHES_PLAYED to gameCount,
             )
+        }
+
+        if (isBillingStateInitialized && !wasLimited && uiLimited) {
+            showLimitPaywall()
+        }
+        if (uiState.value.liveGameUiModel != null) {
+            isBillingStateInitialized = true
+        }
+    }
+
+    private fun showLimitPaywall() {
+        viewModelScope.launch {
+            delay(LIMIT_PAYWALL_DELAY_MS.milliseconds)
+            setEffect(GameEffect.OpenActivationScreen(source = AnalyticsSource.LIMIT_AUTO))
         }
     }
 

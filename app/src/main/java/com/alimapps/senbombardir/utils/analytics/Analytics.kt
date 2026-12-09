@@ -137,6 +137,7 @@ object AnalyticsSource {
     const val ONBOARDING = "onboarding"
     const val SETTINGS = "settings"
     const val LIMIT = "limit"
+    const val LIMIT_AUTO = "limit_auto"
     const val GAME = "game"
     const val RESULTS = "results"
 }
