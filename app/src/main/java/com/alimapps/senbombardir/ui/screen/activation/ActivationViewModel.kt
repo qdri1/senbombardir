@@ -9,6 +9,7 @@ import com.alimapps.senbombardir.ui.utils.debounceEffect
 import com.alimapps.senbombardir.utils.analytics.Analytics
 import com.alimapps.senbombardir.utils.analytics.AnalyticsEvent
 import com.alimapps.senbombardir.utils.analytics.AnalyticsParam
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 import com.alimapps.senbombardir.utils.analytics.analyticsValue
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.awaitCustomerInfo
@@ -27,7 +28,15 @@ class ActivationViewModel(
 
     private var isPaywallViewTracked = false
 
-    private val _uiState = MutableStateFlow(ActivationUiState())
+    private val _uiState = MutableStateFlow(
+        ActivationUiState(
+            selectedPlan = if (source == AnalyticsSource.LIMIT || source == AnalyticsSource.LIMIT_AUTO) {
+                ActivationPlan.OneDay
+            } else {
+                ActivationPlan.Yearly
+            }
+        )
+    )
     val uiState: StateFlow<ActivationUiState> = _uiState
 
     private val _effect = MutableSharedFlow<ActivationEffect>()
