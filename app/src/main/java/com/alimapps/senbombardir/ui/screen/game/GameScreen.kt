@@ -2,6 +2,11 @@ package com.alimapps.senbombardir.ui.screen.game
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -56,6 +61,7 @@ import com.alimapps.senbombardir.ui.screen.game.widget.block.FunctionsBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.GameInfoBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.LiveGameBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.PlayersResultsBlock
+import com.alimapps.senbombardir.ui.screen.game.widget.block.PremiumBadge
 import com.alimapps.senbombardir.ui.screen.game.widget.block.SoundsBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.TeamsResultsBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.TimerBlock
@@ -197,6 +203,13 @@ private fun GameScreenContent(
                         .weight(1f)
                         .padding(start = 4.dp)
                 )
+                AnimatedVisibility(
+                    visible = uiState.billingType.isPremium,
+                    enter = scaleIn() + fadeIn(),
+                    exit = scaleOut() + fadeOut(),
+                ) {
+                    PremiumBadge(onClick = { onAction(GameAction.OnPremiumBadgeClicked) })
+                }
             }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }

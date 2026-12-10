@@ -107,7 +107,9 @@ class GameViewModel(
     private var isLimitReachedTracked = false
     private var isBillingStateInitialized = false
 
-    private val _uiState = MutableStateFlow(GameUiState())
+    private val _uiState = MutableStateFlow(
+        GameUiState(billingType = billingRepository.getCurrentBillingType())
+    )
     val uiState: StateFlow<GameUiState> = _uiState
 
     private val _effect = MutableSharedFlow<GameEffect>()
@@ -207,6 +209,7 @@ class GameViewModel(
             is GameAction.OnLiveGameResultClicked -> onLiveGameResultClicked(action.liveGameResultUiModel)
             is GameAction.OnSaveLiveGameResultClicked -> onSaveLiveGameResultClicked(action.liveGameResultUiModel, action.teamGoalsValue)
             is GameAction.OnActivateClicked -> openActivationScreen()
+            is GameAction.OnPremiumBadgeClicked -> setEffectSafely(GameEffect.OpenActivationScreen(source = AnalyticsSource.GAME))
         }
     }
 

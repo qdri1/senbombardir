@@ -4,5 +4,8 @@ enum class BillingType {
     Limited,
     Subscribe,
     Lifetime,
-    OneDay,
+    OneDay;
+
+    val isPremium: Boolean
+        get() = this != Limited
 }

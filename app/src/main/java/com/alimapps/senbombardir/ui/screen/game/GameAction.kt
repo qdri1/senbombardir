@@ -65,4 +65,5 @@ sealed interface GameAction {
     ) : GameAction
 
     data object OnActivateClicked : GameAction
+    data object OnPremiumBadgeClicked : GameAction
 }
