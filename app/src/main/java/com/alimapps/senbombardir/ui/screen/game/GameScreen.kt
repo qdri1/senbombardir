@@ -199,9 +199,7 @@ private fun GameScreenContent(
                 Text(
                     text = uiState.gameUiModel?.name.orEmpty(),
                     style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 4.dp)
+                    modifier = Modifier.weight(1f)
                 )
                 AnimatedVisibility(
                     visible = uiState.billingType.isPremium,
