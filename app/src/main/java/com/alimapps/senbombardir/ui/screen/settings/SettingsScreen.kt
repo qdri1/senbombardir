@@ -182,7 +182,7 @@ private fun SettingsScreenContent(
                     indication = null,
                 ) {
                     tapCount++
-                    if (tapCount >= 7) {
+                    if (tapCount >= ACTIVATION_CODE_TAP_COUNT) {
                         tapCount = 0
                         showCodeDialog = true
                         onAction(SettingsAction.OnActivationCodeDialogOpened)
@@ -372,3 +372,5 @@ private fun Intent.prepareShareIntent(text: String): Intent {
     type = "text/plain"
     return this
 }
+
+private val ACTIVATION_CODE_TAP_COUNT = if (BuildConfig.DEBUG) 1 else 7
