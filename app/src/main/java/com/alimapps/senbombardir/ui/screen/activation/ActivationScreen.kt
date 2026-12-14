@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -315,9 +314,9 @@ private fun PaywallHero(onAction: (ActivationAction) -> Unit) {
                 .clickable { onAction(ActivationAction.OnBackClicked) },
         ) {
             Icon(
-                imageVector = Icons.Filled.Close,
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.8f),
+                tint = Color.White.copy(alpha = 0.9f),
             )
         }
 
