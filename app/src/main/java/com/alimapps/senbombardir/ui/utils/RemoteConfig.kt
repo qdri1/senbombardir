@@ -16,6 +16,8 @@ object RemoteConfig {
 
     val isAppUpdateRequired: Boolean get() = Firebase.remoteConfig.getBoolean("app_update_required")
 
+    val isAppForceUpdateRequired: Boolean get() = Firebase.remoteConfig.getBoolean("app_force_update_required")
+
     val appVersionCode: Int get() = Firebase.remoteConfig.getString("app_version_code").toIntOrNull() ?: -1
 
     val telegramUrl: String get() = Firebase.remoteConfig.getString("telegram_url")

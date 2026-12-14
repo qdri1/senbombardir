@@ -92,9 +92,11 @@ class MainActivity : ComponentActivity() {
             (selectedLanguage == null || onboardingStorage.isStarted())
         setContent {
             AppTheme {
+                val isForceUpdate = remember { RemoteConfig.isAppForceUpdateRequired }
                 var showUpdateDialog by remember {
                     mutableStateOf(
-                        RemoteConfig.isAppUpdateRequired && RemoteConfig.appVersionCode > BuildConfig.VERSION_CODE
+                        (RemoteConfig.isAppUpdateRequired || isForceUpdate) &&
+                            RemoteConfig.appVersionCode > BuildConfig.VERSION_CODE
                     )
                 }
 
@@ -110,9 +112,10 @@ class MainActivity : ComponentActivity() {
 
                 if (showUpdateDialog && !showOnboarding && !showSplash) {
                     AppUpdateDialog(
+                        isForceUpdate = isForceUpdate,
                         onSkip = { showUpdateDialog = false },
                         onUpdate = {
-                            showUpdateDialog = false
+                            if (!isForceUpdate) showUpdateDialog = false
                             openGooglePlay()
                         },
                     )
