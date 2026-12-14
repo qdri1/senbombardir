@@ -286,7 +286,7 @@ private fun ActivationCodeDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
-    var code by remember { mutableStateOf("") }
+    var code by remember { mutableStateOf(if (BuildConfig.DEBUG) RemoteConfig.activationCode else "") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
