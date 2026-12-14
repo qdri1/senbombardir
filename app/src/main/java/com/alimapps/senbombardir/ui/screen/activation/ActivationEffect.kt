@@ -9,4 +9,7 @@ sealed interface ActivationEffect : DebounceEffect {
     class ShowSnackbar(val stringRes: Int) : ActivationEffect
     class BuySelectedPlan(val plan: ActivationPlan) : ActivationEffect
     data object RestorePurchases : ActivationEffect
+    data object ShowActivationCodeDialog : ActivationEffect
+    data object ActivationCodeSuccess : ActivationEffect
+    data object ActivationCodeError : ActivationEffect
 }

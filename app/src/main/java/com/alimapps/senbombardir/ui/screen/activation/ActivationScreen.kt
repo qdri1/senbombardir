@@ -1,5 +1,7 @@
 package com.alimapps.senbombardir.ui.screen.activation
 
+import androidx.compose.runtime.mutableStateOf
+import com.alimapps.senbombardir.ui.composable.ActivationCodeDialog
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -111,10 +113,19 @@ private fun ActivationScreenContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
+    var showActivationCodeDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
+                is ActivationEffect.ShowActivationCodeDialog -> showActivationCodeDialog = true
+                is ActivationEffect.ActivationCodeSuccess -> {
+                    showActivationCodeDialog = false
+                    Toast.makeText(context, context.getString(R.string.activation_code_success), Toast.LENGTH_SHORT).show()
+                }
+                is ActivationEffect.ActivationCodeError -> {
+                    Toast.makeText(context, context.getString(R.string.activation_code_error), Toast.LENGTH_SHORT).show()
+                }
                 is ActivationEffect.CloseScreen -> navController.navigateUp()
                 is ActivationEffect.OpenGooglePlaySubscriptions -> openGooglePlaySubscriptions(context)
                 is ActivationEffect.ShowSnackbar -> {
@@ -124,6 +135,13 @@ private fun ActivationScreenContent(
                 is ActivationEffect.RestorePurchases -> onRestorePurchasesClicked()
             }
         }
+    }
+
+    if (showActivationCodeDialog) {
+        ActivationCodeDialog(
+            onDismiss = { showActivationCodeDialog = false },
+            onConfirm = { code -> onAction(ActivationAction.OnActivationCodeSubmitted(code)) },
+        )
     }
 
     Scaffold(
@@ -317,7 +335,11 @@ private fun PaywallHero(onAction: (ActivationAction) -> Unit) {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(20.dp))
-                    .border(width = 2.dp, color = Color.White.copy(alpha = 0.3f), shape = RoundedCornerShape(20.dp)),
+                    .border(width = 2.dp, color = Color.White.copy(alpha = 0.3f), shape = RoundedCornerShape(20.dp))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) { onAction(ActivationAction.OnLogoClicked) },
             )
             Text(
                 text = stringResource(R.string.paywall_title),
@@ -639,7 +661,11 @@ private fun ActivatedHero(
                     modifier = Modifier
                         .size(80.dp)
                         .clip(RoundedCornerShape(20.dp))
-                        .border(width = 2.dp, color = Color.White.copy(alpha = 0.3f), shape = RoundedCornerShape(20.dp)),
+                        .border(width = 2.dp, color = Color.White.copy(alpha = 0.3f), shape = RoundedCornerShape(20.dp))
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                        ) { onAction(ActivationAction.OnLogoClicked) },
                 )
                 Box(
                     contentAlignment = Alignment.Center,

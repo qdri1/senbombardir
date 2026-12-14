@@ -1,22 +1,10 @@
 package com.alimapps.senbombardir.ui.screen.settings
 
 import android.content.Context
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.alimapps.senbombardir.data.source.NotificationPermissionStorage
-import com.alimapps.senbombardir.ui.utils.areNotificationsEnabled
-import com.alimapps.senbombardir.ui.utils.requestNotificationPermissionOrOpenSettings
-import org.koin.compose.koinInject
 import android.content.Intent
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,15 +17,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,18 +39,28 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.alimapps.senbombardir.R
-import com.alimapps.senbombardir.ui.model.types.SettingsItemType
-import com.alimapps.senbombardir.utils.empty
 import com.alimapps.senbombardir.BuildConfig
+import com.alimapps.senbombardir.GOOGLE_PLAY_URL
+import com.alimapps.senbombardir.R
+import com.alimapps.senbombardir.data.source.NotificationPermissionStorage
+import com.alimapps.senbombardir.ui.composable.ActivationCodeDialog
+import com.alimapps.senbombardir.ui.model.types.SettingsItemType
+import com.alimapps.senbombardir.ui.navigation.NavigationItem
+import com.alimapps.senbombardir.ui.utils.ACTIVATION_CODE_TAP_COUNT
+import com.alimapps.senbombardir.ui.utils.RemoteConfig
+import com.alimapps.senbombardir.ui.utils.areNotificationsEnabled
+import com.alimapps.senbombardir.ui.utils.requestNotificationPermissionOrOpenSettings
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
+import com.alimapps.senbombardir.utils.empty
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.compose.koinViewModel
-import androidx.core.net.toUri
-import com.alimapps.senbombardir.GOOGLE_PLAY_URL
-import com.alimapps.senbombardir.ui.navigation.NavigationItem
-import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
-import com.alimapps.senbombardir.ui.utils.RemoteConfig
+import org.koin.compose.koinInject
 
 @Composable
 fun SettingsScreen(
@@ -281,59 +277,6 @@ private fun NotificationSettingsItem(
     }
 }
 
-@Composable
-private fun ActivationCodeDialog(
-    onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit,
-) {
-    var code by remember { mutableStateOf(if (BuildConfig.DEBUG) RemoteConfig.activationCode else "") }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.activation_code_dialog_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-        },
-        text = {
-            TextField(
-                value = code,
-                onValueChange = { code = it },
-                placeholder = {
-                    Text(
-                        text = stringResource(R.string.activation_code_dialog_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.outline,
-                    )
-                },
-                singleLine = true,
-                colors = TextFieldDefaults.colors(
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                ),
-            )
-        },
-        confirmButton = {
-            Button(
-                onClick = { onConfirm(code) },
-                enabled = code.isNotBlank(),
-            ) {
-                Text(text = stringResource(R.string.activation_code_button_confirm))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.activation_code_button_cancel))
-            }
-        },
-        containerColor = MaterialTheme.colorScheme.surface,
-    )
-}
-
 private fun openShareIntent(context: Context) {
     val intent = Intent.createChooser(
         Intent().prepareShareIntent(GOOGLE_PLAY_URL),
@@ -372,5 +315,3 @@ private fun Intent.prepareShareIntent(text: String): Intent {
     type = "text/plain"
     return this
 }
-
-private val ACTIVATION_CODE_TAP_COUNT = if (BuildConfig.DEBUG) 1 else 7

@@ -3,6 +3,9 @@ package com.alimapps.senbombardir.ui.screen.activation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alimapps.senbombardir.data.repository.BillingRepository
+import com.alimapps.senbombardir.ui.utils.ACTIVATION_CODE_TAP_COUNT
+import com.alimapps.senbombardir.ui.utils.SecretActivation
+import com.alimapps.senbombardir.ui.utils.SecretActivationResult
 import com.alimapps.senbombardir.domain.model.ActivationPlan
 import com.alimapps.senbombardir.domain.model.BillingType
 import com.alimapps.senbombardir.ui.utils.debounceEffect
@@ -22,8 +25,8 @@ import kotlinx.coroutines.launch
 
 class ActivationViewModel(
     private val source: String,
-    /** Opened after the free limit was used up (source now says where exactly, e.g. "teams_table"). */
     fromLimit: Boolean,
+    private val secretActivation: SecretActivation,
     private val billingRepository: BillingRepository,
     private val analytics: Analytics,
 ) : ViewModel() {
@@ -68,6 +71,27 @@ class ActivationViewModel(
             }
             is ActivationAction.RestorePurchasesClicked -> setEffectSafely(ActivationEffect.RestorePurchases)
             is ActivationAction.OnActivationPlanItemClicked -> onActivationPlanItemClicked(action.plan)
+            is ActivationAction.OnLogoClicked -> onLogoClicked()
+            is ActivationAction.OnActivationCodeSubmitted -> onActivationCodeSubmitted(action.code)
+        }
+    }
+
+    private var logoTapCount = 0
+
+    private fun onLogoClicked() {
+        logoTapCount++
+        if (logoTapCount >= ACTIVATION_CODE_TAP_COUNT) {
+            logoTapCount = 0
+            secretActivation.onDialogOpened()
+            setEffectSafely(ActivationEffect.ShowActivationCodeDialog)
+        }
+    }
+
+    private fun onActivationCodeSubmitted(code: String) {
+        when (secretActivation.submit(code)) {
+            SecretActivationResult.Activated,
+            SecretActivationResult.Deactivated -> setEffectSafely(ActivationEffect.ActivationCodeSuccess)
+            SecretActivationResult.WrongCode -> setEffectSafely(ActivationEffect.ActivationCodeError)
         }
     }
 

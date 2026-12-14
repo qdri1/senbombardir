@@ -3,6 +3,7 @@ package com.alimapps.senbombardir.di
 import com.alimapps.senbombardir.ui.navigation.DefaultNavigationResultManager
 import com.alimapps.senbombardir.ui.navigation.NavigationResultManager
 import com.alimapps.senbombardir.ui.screen.activation.ActivationViewModel
+import com.alimapps.senbombardir.ui.utils.SecretActivation
 import com.alimapps.senbombardir.ui.screen.add.game.AddGameViewModel
 import com.alimapps.senbombardir.ui.screen.game.GameViewModel
 import com.alimapps.senbombardir.ui.screen.home.HomeViewModel
@@ -29,6 +30,7 @@ val uiModule = module {
         SettingsViewModel(
             billingRepository = get(),
             analytics = get(),
+            secretActivation = get(),
         )
     }
 
@@ -81,10 +83,18 @@ val uiModule = module {
         )
     }
 
+    factory {
+        SecretActivation(
+            billingRepository = get(),
+            analytics = get(),
+        )
+    }
+
     viewModel { (source: String, fromLimit: Boolean) ->
         ActivationViewModel(
             source = source,
             fromLimit = fromLimit,
+            secretActivation = get(),
             billingRepository = get(),
             analytics = get(),
         )

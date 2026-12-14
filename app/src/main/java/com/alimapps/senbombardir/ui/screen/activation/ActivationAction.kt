@@ -8,4 +8,6 @@ sealed interface ActivationAction {
     data object ManageSubscriptionsButtonClicked : ActivationAction
     data object RestorePurchasesClicked : ActivationAction
     class OnActivationPlanItemClicked(val plan: ActivationPlan) : ActivationAction
+    data object OnLogoClicked : ActivationAction
+    class OnActivationCodeSubmitted(val code: String) : ActivationAction
 }

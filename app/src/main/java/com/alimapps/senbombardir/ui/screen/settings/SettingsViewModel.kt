@@ -5,11 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.alimapps.senbombardir.data.repository.BillingRepository
 import com.alimapps.senbombardir.domain.model.BillingType
 import com.alimapps.senbombardir.ui.model.types.SettingsItemType
-import com.alimapps.senbombardir.ui.utils.RemoteConfig
+import com.alimapps.senbombardir.ui.utils.SecretActivation
+import com.alimapps.senbombardir.ui.utils.SecretActivationResult
 import com.alimapps.senbombardir.ui.utils.debounceEffect
 import com.alimapps.senbombardir.utils.analytics.Analytics
 import com.alimapps.senbombardir.utils.analytics.AnalyticsEvent
-import com.alimapps.senbombardir.utils.analytics.AnalyticsParam
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 class SettingsViewModel(
     private val billingRepository: BillingRepository,
     private val analytics: Analytics,
+    private val secretActivation: SecretActivation,
 ) : ViewModel() {
 
     private val _effect = MutableSharedFlow<SettingsEffect>()
@@ -32,7 +33,7 @@ class SettingsViewModel(
         when (action) {
             is SettingsAction.OnSettingsItemClicked -> onSettingsItemClicked(action.item)
             is SettingsAction.OnActivationCodeSubmitted -> onActivationCodeSubmitted(action.code)
-            is SettingsAction.OnActivationCodeDialogOpened -> analytics.track(AnalyticsEvent.ACTIVATION_CODE_DIALOG_OPENED)
+            is SettingsAction.OnActivationCodeDialogOpened -> secretActivation.onDialogOpened()
             is SettingsAction.OnScreenResumed -> refreshBillingState()
         }
     }
@@ -53,27 +54,14 @@ class SettingsViewModel(
     }
 
     private fun onActivationCodeSubmitted(code: String) {
-        if (code.trim() == RemoteConfig.activationCode) {
-            if (billingRepository.getCurrentBillingType() == BillingType.Lifetime && billingRepository.isSecretActivated()) {
-                billingRepository.setCurrentBillingType(BillingType.Limited)
-                billingRepository.setSecretActivated(false)
-                trackActivationCode(result = "deactivated", secretActivated = false)
-            } else {
-                billingRepository.setCurrentBillingType(BillingType.Lifetime)
-                billingRepository.setSecretActivated(true)
-                trackActivationCode(result = "activated", secretActivated = true)
+        when (secretActivation.submit(code)) {
+            SecretActivationResult.Activated,
+            SecretActivationResult.Deactivated -> {
+                refreshBillingState()
+                setEffectSafely(SettingsEffect.ActivationSuccess)
             }
-            refreshBillingState()
-            setEffectSafely(SettingsEffect.ActivationSuccess)
-        } else {
-            analytics.track(AnalyticsEvent.ACTIVATION_CODE_SUBMITTED, AnalyticsParam.RESULT to "wrong_code")
-            setEffectSafely(SettingsEffect.ActivationError)
+            SecretActivationResult.WrongCode -> setEffectSafely(SettingsEffect.ActivationError)
         }
-    }
-
-    private fun trackActivationCode(result: String, secretActivated: Boolean) {
-        analytics.track(AnalyticsEvent.ACTIVATION_CODE_SUBMITTED, AnalyticsParam.RESULT to result)
-        analytics.setSecretActivated(secretActivated)
     }
 
     private fun refreshBillingState() {
