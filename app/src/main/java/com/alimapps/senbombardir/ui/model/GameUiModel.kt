@@ -7,6 +7,7 @@ import com.alimapps.senbombardir.ui.model.types.GameRule
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam2
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam3
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam4
+import com.alimapps.senbombardir.ui.model.types.GameRuleTeamManual
 import com.alimapps.senbombardir.ui.model.types.TeamQuantity
 import com.alimapps.senbombardir.utils.empty
 
@@ -26,6 +27,7 @@ fun GameUiModel.toGameModel(): GameModel {
         is GameRuleTeam2 -> localGameRule.name
         is GameRuleTeam3 -> localGameRule.name
         is GameRuleTeam4 -> localGameRule.name
+        is GameRuleTeamManual -> localGameRule.name
         else -> String.empty
     }
     return GameModel(

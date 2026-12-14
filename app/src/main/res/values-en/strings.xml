@@ -457,4 +457,11 @@
     <string name="team_color_black">Blacks</string>
     <string name="team_color_white">Whites</string>
     <string name="team_color_grey">Greys</string>
+    <string name="game_rule_manual">Tournament, teams are changed manually</string>
+    <string name="game_rule_description_manual">More than 4 teams is meant for a tournament format. You will change the teams on the pitch manually: after a game, tap a team and pick the next one.</string>
+    <string name="team_color_purple">Purples</string>
+    <string name="team_color_pink">Pinks</string>
+    <string name="team_color_brown">Browns</string>
+    <string name="team_color_cyan">Cyans</string>
+    <string name="premium_info_details">Details</string>
 </resources>

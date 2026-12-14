@@ -43,6 +43,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
@@ -85,6 +86,7 @@ import com.alimapps.senbombardir.ui.model.types.PitchSurface
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam2
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam3
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam4
+import com.alimapps.senbombardir.ui.model.types.GameRuleTeamManual
 import com.alimapps.senbombardir.ui.model.types.TeamColor
 import com.alimapps.senbombardir.ui.model.types.TeamQuantity
 import com.alimapps.senbombardir.ui.navigation.NavigationResultManager
@@ -387,41 +389,50 @@ private fun AddGameScreenContent(
                         .padding(horizontal = 16.dp)
                         .padding(top = 16.dp),
                 )
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp),
-                ) {
-                    currentGameRules(viewModel.gameRuleState.value).forEach { rule ->
-                        GameRulesItemWidget(
-                            rule = rule,
-                            selectedGameRule = viewModel.gameRuleState.value,
-                            onAction = onAction,
+                if (viewModel.gameRuleState.value is GameRuleTeamManual) {
+                    Text(
+                        text = stringResource(id = R.string.game_rule_description_manual),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp),
+                    ) {
+                        currentGameRules(viewModel.gameRuleState.value).forEach { rule ->
+                            GameRulesItemWidget(
+                                rule = rule,
+                                selectedGameRule = viewModel.gameRuleState.value,
+                                onAction = onAction,
+                            )
+                        }
+                    }
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.background,
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp)
+                            .padding(vertical = 8.dp)
+                            .align(Alignment.CenterHorizontally),
+                    )
+                    TextButton(
+                        onClick = { showRulesBottomSheet = true },
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                        modifier = Modifier.padding(start = 8.dp, bottom = 8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Info,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = stringResource(id = R.string.game_rules_info),
+                            style = MaterialTheme.typography.labelLarge,
+                            modifier = Modifier.padding(start = 8.dp),
                         )
                     }
-                }
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.background,
-                    modifier = Modifier
-                        .padding(horizontal = 16.dp)
-                        .padding(vertical = 8.dp)
-                        .align(Alignment.CenterHorizontally),
-                )
-                TextButton(
-                    onClick = { showRulesBottomSheet = true },
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-                    modifier = Modifier.padding(start = 8.dp, bottom = 8.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Info,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Text(
-                        text = stringResource(id = R.string.game_rules_info),
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
                 }
             }
 
@@ -526,7 +537,7 @@ fun TabWithTextFields(
     Column(
         modifier = Modifier.padding(top = 16.dp)
     ) {
-        TabRow(selectedTabIndex = viewModel.selectedTeamTabIndex.value) {
+        val tabs: @Composable () -> Unit = {
             tabTitles.forEachIndexed { index, title ->
                 Tab(
                     selected = viewModel.selectedTeamTabIndex.value == index,
@@ -540,6 +551,19 @@ fun TabWithTextFields(
                     }
                 )
             }
+        }
+        // Up to 4 teams the tabs fit the screen width; with more they scroll.
+        if (viewModel.teamQuantityState.value.isManual) {
+            ScrollableTabRow(
+                selectedTabIndex = viewModel.selectedTeamTabIndex.value,
+                edgePadding = 0.dp,
+                tabs = tabs,
+            )
+        } else {
+            TabRow(
+                selectedTabIndex = viewModel.selectedTeamTabIndex.value,
+                tabs = tabs,
+            )
         }
 
         TabContent(
@@ -857,6 +881,10 @@ private fun TeamColor.defaultNameRes(): Int = when (this) {
     TeamColor.Black -> R.string.team_color_black
     TeamColor.White -> R.string.team_color_white
     TeamColor.Grey -> R.string.team_color_grey
+    TeamColor.Purple -> R.string.team_color_purple
+    TeamColor.Pink -> R.string.team_color_pink
+    TeamColor.Brown -> R.string.team_color_brown
+    TeamColor.Cyan -> R.string.team_color_cyan
 }
 
 private fun currentGameRules(gameRule: GameRule?): List<GameRule> = when (gameRule) {

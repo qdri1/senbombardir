@@ -460,4 +460,11 @@
     <string name="team_color_black">Қаралар</string>
     <string name="team_color_white">Ақтар</string>
     <string name="team_color_grey">Сұрлар</string>
+    <string name="game_rule_manual">Турнир, командаларды қолмен ауыстырасыз</string>
+    <string name="game_rule_description_manual">4-тен көп команда турнир форматына арналған. Алаңдағы командаларды қолмен ауыстырасыз: ойын біткен соң команданы басып, келесісін таңдаңыз.</string>
+    <string name="team_color_purple">Күлгіндер</string>
+    <string name="team_color_pink">Қызғылттар</string>
+    <string name="team_color_brown">Қоңырлар</string>
+    <string name="team_color_cyan">Көгілдірлер</string>
+    <string name="premium_info_details">Толығырақ</string>
 </resources>

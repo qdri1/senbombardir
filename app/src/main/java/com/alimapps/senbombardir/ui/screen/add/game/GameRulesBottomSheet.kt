@@ -27,6 +27,7 @@ import com.alimapps.senbombardir.ui.model.types.GameRule
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam2
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam3
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam4
+import com.alimapps.senbombardir.ui.model.types.GameRuleTeamManual
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -132,6 +133,7 @@ private fun GameRule.description(): String = when (this) {
     GameRuleTeam4.WINNER_STAY_5 -> stringResource(R.string.game_rule_description_4_winner_stay, 5)
     GameRuleTeam4.WINNER_STAY_6 -> stringResource(R.string.game_rule_description_4_winner_stay, 6)
     GameRuleTeam4.WINNER_STAY_UNLIMITED -> stringResource(R.string.game_rule_description_4_winner_stay_unlimited)
+    GameRuleTeamManual.MANUAL -> stringResource(R.string.game_rule_description_manual)
     else -> ""
 }
 

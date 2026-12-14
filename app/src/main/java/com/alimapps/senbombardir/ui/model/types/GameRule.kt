@@ -14,6 +14,7 @@ interface GameRule {
             TeamQuantity.Team2 -> GameRuleTeam2.getGameRule(rule)
             TeamQuantity.Team3 -> GameRuleTeam3.getGameRule(rule)
             TeamQuantity.Team4 -> GameRuleTeam4.getGameRule(rule)
+            TeamQuantity.Team5, TeamQuantity.Team6, TeamQuantity.Team7, TeamQuantity.Team8, TeamQuantity.Team9, TeamQuantity.Team10, TeamQuantity.Team11, TeamQuantity.Team12 -> GameRuleTeamManual.getGameRule(rule)
         }
     }
 }
@@ -64,5 +65,19 @@ enum class GameRuleTeam4(override val stringRes: Int) : GameRule {
             rule: String,
             default: GameRuleTeam4 = ONLY_2_GAMES,
         ): GameRuleTeam4 = entries.find { it.name == rule } ?: default
+    }
+}
+
+/** Single rule for 5+ teams (tournament format): teams on the pitch are changed manually. */
+enum class GameRuleTeamManual(override val stringRes: Int) : GameRule {
+    MANUAL(stringRes = R.string.game_rule_manual),
+    ;
+
+    companion object {
+
+        fun getGameRule(
+            rule: String,
+            default: GameRuleTeamManual = MANUAL,
+        ): GameRuleTeamManual = entries.find { it.name == rule } ?: default
     }
 }

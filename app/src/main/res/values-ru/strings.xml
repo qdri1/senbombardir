@@ -455,4 +455,11 @@
     <string name="team_color_black">Чёрные</string>
     <string name="team_color_white">Белые</string>
     <string name="team_color_grey">Серые</string>
+    <string name="game_rule_manual">Турнир, команды меняются вручную</string>
+    <string name="game_rule_description_manual">Больше 4 команд предназначено для турнирного формата. Команды на поле вы будете менять вручную: после игры нажмите на команду и выберите следующую.</string>
+    <string name="team_color_purple">Фиолетовые</string>
+    <string name="team_color_pink">Розовые</string>
+    <string name="team_color_brown">Коричневые</string>
+    <string name="team_color_cyan">Голубые</string>
+    <string name="premium_info_details">Подробнее</string>
 </resources>

@@ -2,11 +2,6 @@ package com.alimapps.senbombardir.ui.screen.game
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +56,7 @@ import com.alimapps.senbombardir.ui.screen.game.widget.block.FunctionsBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.GameInfoBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.LiveGameBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.PlayersResultsBlock
-import com.alimapps.senbombardir.ui.screen.game.widget.block.PremiumBadge
+import com.alimapps.senbombardir.ui.screen.game.widget.block.PremiumInfoBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.SoundsBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.TeamsResultsBlock
 import com.alimapps.senbombardir.ui.screen.game.widget.block.TimerBlock
@@ -201,13 +196,6 @@ private fun GameScreenContent(
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.weight(1f)
                 )
-                AnimatedVisibility(
-                    visible = uiState.billingType.isPremium,
-                    enter = scaleIn() + fadeIn(),
-                    exit = scaleOut() + fadeOut(),
-                ) {
-                    PremiumBadge(onClick = { onAction(GameAction.OnPremiumBadgeClicked) })
-                }
             }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -282,6 +270,11 @@ private fun GameScreenContent(
                         uiLimited = uiState.uiLimited,
                         onAction = onAction,
                     )
+                    // Shown only once the game is loaded: before that the column is empty and the
+                    // card would briefly appear at the top of the screen.
+                    if (uiState.billingType.isPremium) {
+                        PremiumInfoBlock(onClick = { onAction(GameAction.OnPremiumBadgeClicked) })
+                    }
                 }
             }
         }

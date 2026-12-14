@@ -316,6 +316,15 @@ class GameViewModel(
                     )
                 )
             }
+            TeamQuantity.Team5, TeamQuantity.Team6, TeamQuantity.Team7, TeamQuantity.Team8, TeamQuantity.Team9, TeamQuantity.Team10, TeamQuantity.Team11, TeamQuantity.Team12 -> {
+                // Manual mode: no rotation, so there is no queue to show under the scoreboard.
+                setState(
+                    uiState.value.copy(
+                        restTeamUiModelList = emptyList(),
+                        nextPlayingTeamsUiModelList = emptyList(),
+                    )
+                )
+            }
         }
     }
 
@@ -1118,6 +1127,7 @@ class GameViewModel(
                     TeamQuantity.Team2 -> finishTeam2Game(gameUiModel, liveGameUiModel)
                     TeamQuantity.Team3 -> finishTeam3Game(gameUiModel, liveGameUiModel)
                     TeamQuantity.Team4 -> finishTeam4Game(gameUiModel, liveGameUiModel)
+                    TeamQuantity.Team5, TeamQuantity.Team6, TeamQuantity.Team7, TeamQuantity.Team8, TeamQuantity.Team9, TeamQuantity.Team10, TeamQuantity.Team11, TeamQuantity.Team12 -> finishManualGame(liveGameUiModel)
                 }
             }
         }
@@ -1303,6 +1313,32 @@ class GameViewModel(
                 }
             }
         }
+        updateTeamsBlock()
+        updatePlayersBlock()
+        updateLiveGameBlock()
+        setBillingType()
+    }
+
+    /**
+     * 5+ teams (tournament format): only records the result. Teams stay on the pitch
+     * until the user changes them manually via the team change dropdown.
+     */
+    private fun finishManualGame(liveGameUiModel: LiveGameUiModel) = viewModelScope.launch {
+        saveGameHistory(liveGameUiModel)
+        when {
+            liveGameUiModel.isLeftTeamWin -> updateLeftTeamWin(liveGameUiModel)
+            liveGameUiModel.isRightTeamWin -> updateRightTeamWin(liveGameUiModel)
+            else -> updateTeamsDraw(liveGameUiModel)
+        }
+        val copyLiveGameUiModel = liveGameUiModel.copy(
+            leftTeamGoals = 0,
+            leftTeamWinCount = 0,
+            rightTeamGoals = 0,
+            rightTeamWinCount = 0,
+            gameCount = liveGameUiModel.gameCount + 1,
+            isLive = false,
+        )
+        liveGameRepository.updateLiveGame(copyLiveGameUiModel.toLiveGameModel())
         updateTeamsBlock()
         updatePlayersBlock()
         updateLiveGameBlock()

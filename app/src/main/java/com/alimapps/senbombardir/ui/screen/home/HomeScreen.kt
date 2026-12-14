@@ -60,6 +60,7 @@ import com.alimapps.senbombardir.ui.model.GameUiModel
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam2
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam3
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam4
+import com.alimapps.senbombardir.ui.model.types.GameRuleTeamManual
 import com.alimapps.senbombardir.ui.navigation.NavigationItem
 import com.alimapps.senbombardir.ui.navigation.NavigationResultManager
 import com.alimapps.senbombardir.ui.screen.game.result.DeleteGameResult
@@ -360,6 +361,7 @@ private fun GameCardDetails(game: GameUiModel) {
                     is GameRuleTeam2 -> stringResource(id = gameRule.stringRes)
                     is GameRuleTeam3 -> stringResource(id = gameRule.stringRes)
                     is GameRuleTeam4 -> stringResource(id = gameRule.stringRes)
+                    is GameRuleTeamManual -> stringResource(id = gameRule.stringRes)
                     else -> String.empty
                 },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

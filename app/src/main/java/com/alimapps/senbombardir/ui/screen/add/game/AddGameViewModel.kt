@@ -36,6 +36,7 @@ import com.alimapps.senbombardir.ui.model.types.GameRule
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam2
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam3
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam4
+import com.alimapps.senbombardir.ui.model.types.GameRuleTeamManual
 import com.alimapps.senbombardir.ui.model.types.TeamColor
 import com.alimapps.senbombardir.ui.model.types.TeamQuantity
 import com.alimapps.senbombardir.ui.utils.debounceEffect
@@ -95,7 +96,7 @@ class AddGameViewModel(
 
     var teamColors by mutableStateOf(
         List(teamQuantityState.value.quantity) { index ->
-            mutableStateOf(TeamColor.entries[index])
+            mutableStateOf(TeamColor.entries[index % TeamColor.entries.size])
         }
     )
     var teamNameFields by mutableStateOf(
@@ -214,9 +215,10 @@ class AddGameViewModel(
             TeamQuantity.Team2 -> GameRuleTeam2.AFTER_TIME_CHANGE_SIDE
             TeamQuantity.Team3 -> GameRuleTeam3.ONLY_2_GAMES
             TeamQuantity.Team4 -> GameRuleTeam4.ONLY_2_GAMES
+            TeamQuantity.Team5, TeamQuantity.Team6, TeamQuantity.Team7, TeamQuantity.Team8, TeamQuantity.Team9, TeamQuantity.Team10, TeamQuantity.Team11, TeamQuantity.Team12 -> GameRuleTeamManual.MANUAL
         }
 
-        teamColors = List(teamQuantity.quantity) { index -> mutableStateOf(TeamColor.entries[index]) }
+        teamColors = List(teamQuantity.quantity) { index -> mutableStateOf(TeamColor.entries[index % TeamColor.entries.size]) }
         teamNameFields = List(teamQuantity.quantity) { mutableStateOf(String.empty) }
         playersTextFields = List(teamQuantity.quantity) {
             mutableStateListOf<String>().apply { repeat(gameFormatState.value.playerQuantity) { add(String.empty) } }
@@ -302,6 +304,7 @@ class AddGameViewModel(
             is GameRuleTeam2 -> gameRule.name
             is GameRuleTeam3 -> gameRule.name
             is GameRuleTeam4 -> gameRule.name
+            is GameRuleTeamManual -> gameRule.name
             else -> String.empty
         }
 
@@ -398,6 +401,7 @@ class AddGameViewModel(
                 is GameRuleTeam2 -> gameRule.name
                 is GameRuleTeam3 -> gameRule.name
                 is GameRuleTeam4 -> gameRule.name
+                is GameRuleTeamManual -> gameRule.name
                 else -> String.empty
             }
 
