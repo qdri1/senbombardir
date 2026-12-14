@@ -391,16 +391,13 @@ class GameViewModel(
     private fun setBillingType() {
         val wasLimited = uiState.value.uiLimited
         val billingType = billingRepository.getCurrentBillingType()
+        val isBillingTypeChanged = uiState.value.billingType != billingType
         val teamQuantity = uiState.value.gameUiModel?.teamQuantity
         val gameCount = uiState.value.liveGameUiModel?.gameCount ?: 0
-        val uiLimited = if (billingType == BillingType.Limited) {
-            if (teamQuantity == TeamQuantity.Team2) {
-                gameCount >= 1
-            } else {
-                gameCount >= 5
-            }
+        val uiLimited = billingType == BillingType.Limited && if (teamQuantity == TeamQuantity.Team2) {
+            gameCount >= 1
         } else {
-            false
+            gameCount >= 5
         }
         setState(
             uiState.value.copy(
@@ -408,7 +405,7 @@ class GameViewModel(
                 uiLimited = uiLimited,
             )
         )
-        if (uiLimited && !isLimitReachedTracked) {
+        if (uiLimited && !isLimitReachedTracked && !isBillingTypeChanged) {
             isLimitReachedTracked = true
             trackGameEvent(
                 AnalyticsEvent.LIMIT_REACHED,
@@ -416,7 +413,7 @@ class GameViewModel(
             )
         }
 
-        if (isBillingStateInitialized && !wasLimited && uiLimited) {
+        if (isBillingStateInitialized && !wasLimited && uiLimited && !isBillingTypeChanged) {
             showLimitPaywall()
         }
         if (uiState.value.liveGameUiModel != null) {
