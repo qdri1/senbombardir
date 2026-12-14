@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.alimapps.senbombardir.R
 import com.alimapps.senbombardir.ui.model.types.TeamQuantity
 import com.alimapps.senbombardir.ui.screen.game.GameAction
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 
 /** Limited-version card, styled like [PremiumInfoBlock]. Tapping anywhere opens the activation flow. */
 @Composable
@@ -24,7 +25,7 @@ fun ActivationInfoBlock(
     onAction: (GameAction) -> Unit,
 ) {
     GoldCard(
-        onClick = { onAction(GameAction.OnActivateClicked) },
+        onClick = { onAction(GameAction.OnLockedBlockClicked(AnalyticsSource.ACTIVATION_BLOCK)) },
         modifier = Modifier
             .padding(bottom = 16.dp)
             .padding(horizontal = 16.dp),
@@ -55,7 +56,7 @@ fun ActivationInfoBlock(
                 )
                 GradientCapsuleLabel(
                     text = stringResource(id = R.string.activation_button),
-                    onClick = { onAction(GameAction.OnActivateClicked) },
+                    onClick = { onAction(GameAction.OnLockedBlockClicked(AnalyticsSource.ACTIVATION_BLOCK)) },
                 )
             }
         }

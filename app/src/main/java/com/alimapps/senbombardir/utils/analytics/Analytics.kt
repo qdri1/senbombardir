@@ -144,6 +144,15 @@ object AnalyticsSource {
     const val LIMIT_AUTO = "limit_auto"
     const val GAME = "game"
     const val RESULTS = "results"
+
+    // Game screen entry points (where exactly the paywall was opened from).
+    const val ACTIVATION_BLOCK = "activation_block"
+    const val BEST_PLAYERS = "best_players"
+    const val CHAMPIONS = "champions"
+    const val HISTORY = "history"
+    const val SOUNDS = "sounds"
+    const val TEAMS_TABLE = "teams_table"
+    const val PLAYERS_TABLE = "players_table"
 }
 
 private object UserProperty {

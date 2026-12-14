@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alimapps.senbombardir.R
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 import com.alimapps.senbombardir.ui.model.types.GameSounds
 import com.alimapps.senbombardir.ui.screen.game.GameAction
 
@@ -51,7 +52,7 @@ fun SoundsBlock(
                     .background(MaterialTheme.colorScheme.surface)
                     .clickable {
                         if (isLocked) {
-                            onAction(GameAction.OnActivateClicked)
+                            onAction(GameAction.OnLockedBlockClicked(AnalyticsSource.SOUNDS))
                         } else {
                             onAction(GameAction.OnSoundClicked(gameSound))
                         }

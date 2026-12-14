@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -39,8 +42,16 @@ import com.alimapps.senbombardir.ui.utils.parseHexColor
 @Composable
 fun TeamsResultsBlock(
     teamUiModelList: List<TeamUiModel>,
+    uiLimited: Boolean,
     onTeamResultClicked: (TeamResultUiModel) -> Unit,
+    onLockedClicked: () -> Unit,
 ) {
+    // Same lock as the players table once the free limit is used up.
+    if (uiLimited) {
+        TeamsResultsLockedBlock(onClick = onLockedClicked)
+        return
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -313,4 +324,40 @@ private fun TeamResultValueText(
                 onClick = onClick,
             )
     )
+}
+
+@Composable
+private fun TeamsResultsLockedBlock(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp)
+            .padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(vertical = 48.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_lock),
+                contentDescription = "GameScreenTeamsLockIcon",
+                tint = MaterialTheme.colorScheme.outline,
+                modifier = Modifier.size(48.dp),
+            )
+            Text(
+                text = stringResource(id = R.string.team_result_limited_text),
+                color = MaterialTheme.colorScheme.outline,
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
 }

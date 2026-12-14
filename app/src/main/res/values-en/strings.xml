@@ -318,8 +318,8 @@
     <string name="activation_title">Activation</string>
 
     <string name="activation_text_title">What’s included?</string>
-    <string name="activation_text_1">Player results</string>
-    <string name="activation_desc_1">All players results are available.</string>
+    <string name="activation_text_1">Team and player results</string>
+    <string name="activation_desc_1">Results of all teams and players are available.</string>
     <string name="activation_text_2">Best players</string>
     <string name="activation_desc_2">We will determine a list of the best players for you.</string>
     <string name="activation_text_history">History of games</string>
@@ -354,7 +354,7 @@
     <string name="activation_oneday_minutes_abbr">min</string>
     <string name="activation_oneday_not_subscription">Access expires automatically without additional payments.</string>
     <string name="paywall_title">Dop Tep Premium</string>
-    <string name="paywall_subtitle">Player stats, goal voice-overs, best players and champions — no limits</string>
+    <string name="paywall_subtitle">Team and player stats, goal voice-overs, best players — no limits</string>
     <string name="paywall_feature_champions">Champions and titles</string>
     <string name="paywall_feature_champions_desc">The winning team and a title for every player.</string>
     <string name="paywall_badge_best">Best value</string>
@@ -464,4 +464,5 @@
     <string name="team_color_brown">Browns</string>
     <string name="team_color_cyan">Cyans</string>
     <string name="premium_info_details">Details</string>
+    <string name="team_result_limited_text">Team results are available only in the full version of the app</string>
 </resources>

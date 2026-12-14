@@ -22,12 +22,15 @@ import kotlinx.coroutines.launch
 
 class ActivationViewModel(
     private val source: String,
+    /** Opened after the free limit was used up (source now says where exactly, e.g. "teams_table"). */
+    fromLimit: Boolean,
     private val billingRepository: BillingRepository,
     private val analytics: Analytics,
 ) : ViewModel() {
 
     private var isPaywallViewTracked = false
-    private val isFromLimit: Boolean = source == AnalyticsSource.LIMIT || source == AnalyticsSource.LIMIT_AUTO
+    private val isFromLimit: Boolean =
+        fromLimit || source == AnalyticsSource.LIMIT || source == AnalyticsSource.LIMIT_AUTO
 
     private val _uiState = MutableStateFlow(
         ActivationUiState(

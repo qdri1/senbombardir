@@ -208,7 +208,7 @@ class GameViewModel(
             is GameAction.OnSaveTeamResultClicked -> onSaveTeamResultClicked(action.teamResultUiModel, action.teamResultValue)
             is GameAction.OnLiveGameResultClicked -> onLiveGameResultClicked(action.liveGameResultUiModel)
             is GameAction.OnSaveLiveGameResultClicked -> onSaveLiveGameResultClicked(action.liveGameResultUiModel, action.teamGoalsValue)
-            is GameAction.OnActivateClicked -> openActivationScreen()
+            is GameAction.OnLockedBlockClicked -> openActivationScreen(source = action.source)
             is GameAction.OnPremiumBadgeClicked -> setEffectSafely(GameEffect.OpenActivationScreen(source = AnalyticsSource.GAME))
         }
     }
@@ -427,7 +427,7 @@ class GameViewModel(
     private fun showLimitPaywall() {
         viewModelScope.launch {
             delay(LIMIT_PAYWALL_DELAY_MS.milliseconds)
-            setEffect(GameEffect.OpenActivationScreen(source = AnalyticsSource.LIMIT_AUTO))
+            setEffect(GameEffect.OpenActivationScreen(source = AnalyticsSource.LIMIT_AUTO, fromLimit = true))
         }
     }
 
@@ -2073,7 +2073,8 @@ class GameViewModel(
         }
     }
 
-    private fun openActivationScreen() {
+    /** [source]: where exactly the paywall was opened from (AnalyticsSource entry point). */
+    private fun openActivationScreen(source: String) {
         if (isLive) {
             setEffectSafely(GameEffect.ShowSnackbar(R.string.open_activation_screen_snackbar_text))
             return
@@ -2081,7 +2082,8 @@ class GameViewModel(
 
         setEffectSafely(
             GameEffect.OpenActivationScreen(
-                source = if (uiState.value.uiLimited) AnalyticsSource.LIMIT else AnalyticsSource.GAME,
+                source = source,
+                fromLimit = uiState.value.uiLimited,
             )
         )
     }

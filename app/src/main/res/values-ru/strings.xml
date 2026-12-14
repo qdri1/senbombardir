@@ -316,8 +316,8 @@
     <string name="activation_title">Активация</string>
 
     <string name="activation_text_title">Что включено?</string>
-    <string name="activation_text_1">Результаты игроков</string>
-    <string name="activation_desc_1">Доступны результаты всех игроков.</string>
+    <string name="activation_text_1">Результаты команд и игроков</string>
+    <string name="activation_desc_1">Доступны результаты всех команд и игроков.</string>
     <string name="activation_text_2">Лучшие игроки</string>
     <string name="activation_desc_2">Мы определим для вас список лучших игроков.</string>
     <string name="activation_text_history">История игр</string>
@@ -352,7 +352,7 @@
     <string name="activation_oneday_minutes_abbr">мин</string>
     <string name="activation_oneday_not_subscription">Доступ истечёт автоматически без дополнительных платежей.</string>
     <string name="paywall_title">Dop Tep Premium</string>
-    <string name="paywall_subtitle">Статистика игроков, озвучка голов, лучшие игроки и чемпионы — без ограничений</string>
+    <string name="paywall_subtitle">Статистика команд и игроков, озвучка голов, лучшие игроки — без ограничений</string>
     <string name="paywall_feature_champions">Чемпионы и звания</string>
     <string name="paywall_feature_champions_desc">Команда-победитель и звание для каждого игрока.</string>
     <string name="paywall_badge_best">Лучший выбор</string>
@@ -462,4 +462,5 @@
     <string name="team_color_brown">Коричневые</string>
     <string name="team_color_cyan">Голубые</string>
     <string name="premium_info_details">Подробнее</string>
+    <string name="team_result_limited_text">Результаты команд доступны только в полной версии приложения</string>
 </resources>

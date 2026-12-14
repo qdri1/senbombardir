@@ -182,12 +182,16 @@ fun AppNavigation(
                 }
                 composable(
                     route = NavigationItem.Activation.route,
-                    arguments = listOf(navArgument("source") { type = NavType.StringType; nullable = true }),
+                    arguments = listOf(
+                        navArgument("source") { type = NavType.StringType; nullable = true },
+                        navArgument("fromLimit") { type = NavType.BoolType; defaultValue = false },
+                    ),
                 ) { backStackEntry ->
                     val source = backStackEntry.arguments?.getString("source") ?: "unknown"
+                    val fromLimit = backStackEntry.arguments?.getBoolean("fromLimit") ?: false
                     ActivationScreen(
                         navController = navController,
-                        viewModel = koinViewModel<ActivationViewModel> { parametersOf(source) },
+                        viewModel = koinViewModel<ActivationViewModel> { parametersOf(source, fromLimit) },
                         onActivationPlanSelected = onActivationPlanSelected,
                         onRestorePurchasesClicked = onRestorePurchasesClicked,
                         showOneDay = true,

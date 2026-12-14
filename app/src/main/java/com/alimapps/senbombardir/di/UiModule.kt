@@ -81,9 +81,10 @@ val uiModule = module {
         )
     }
 
-    viewModel { (source: String) ->
+    viewModel { (source: String, fromLimit: Boolean) ->
         ActivationViewModel(
             source = source,
+            fromLimit = fromLimit,
             billingRepository = get(),
             analytics = get(),
         )

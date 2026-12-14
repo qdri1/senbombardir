@@ -38,6 +38,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.alimapps.senbombardir.R
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 import com.alimapps.senbombardir.domain.model.BillingType
 import com.alimapps.senbombardir.ui.model.BestPlayerUiModel
 import com.alimapps.senbombardir.ui.model.ChampionsUiModel
@@ -162,7 +163,7 @@ private fun GameScreenContent(
                 is GameEffect.ShowFinishGameConfirmationBottomSheet -> showFinishGameConfirmation = true
                 is GameEffect.ShowGoBackConfirmationBottomSheet -> showGoBackConfirmation = true
                 is GameEffect.ShowGameInfoBottomSheet -> showGameInfo = true
-                is GameEffect.OpenActivationScreen -> navController.navigate(NavigationItem.Activation.createRoute(effect.source))
+                is GameEffect.OpenActivationScreen -> navController.navigate(NavigationItem.Activation.createRoute(effect.source, effect.fromLimit))
                 is GameEffect.ShowBestPlayersBottomSheet -> bestPlayers = effect.bestPlayers
                 is GameEffect.ShowChampionsBottomSheet -> champions = effect.champions
                 is GameEffect.ShowGameHistoryBottomSheet -> gameHistory = effect.gameHistory
@@ -250,7 +251,9 @@ private fun GameScreenContent(
                 if (uiState.teamUiModelList.isNotEmpty() && uiState.gameUiModel?.teamQuantity != TeamQuantity.Team2) {
                     TeamsResultsBlock(
                         teamUiModelList = uiState.teamUiModelList,
+                        uiLimited = uiState.uiLimited,
                         onTeamResultClicked = { onAction(GameAction.OnTeamResultClicked(teamResultUiModel = it)) },
+                        onLockedClicked = { onAction(GameAction.OnLockedBlockClicked(AnalyticsSource.TEAMS_TABLE)) },
                     )
                 }
 
@@ -262,6 +265,7 @@ private fun GameScreenContent(
                         onPlayerResultClicked = { onAction(GameAction.OnPlayerResultClicked(playerResultUiModel = it)) },
                         onRemovePlayerClicked = {},
                         onCustomizeClicked = { showCustomizeColumns = true },
+                        onLockedClicked = { onAction(GameAction.OnLockedBlockClicked(AnalyticsSource.PLAYERS_TABLE)) },
                     )
                 }
 

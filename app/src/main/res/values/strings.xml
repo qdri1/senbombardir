@@ -315,8 +315,8 @@
     <string name="activation_title">Толық нұсқа алу</string>
 
     <string name="activation_text_title">Не кіреді?</string>
-    <string name="activation_text_1">Ойыншылардың нәтижелері</string>
-    <string name="activation_desc_1">Барлық ойыншылардың нәтижелері қолжетімді.</string>
+    <string name="activation_text_1">Командалар мен ойыншылардың нәтижелері</string>
+    <string name="activation_desc_1">Барлық командалар мен ойыншылардың нәтижелері қолжетімді.</string>
     <string name="activation_text_2">Үздік ойыншылар</string>
     <string name="activation_desc_2">Сіздер үшін ең үздік ойыншылардың тізімін анықтап береміз.</string>
     <string name="activation_text_history">Ойындар тарихы</string>
@@ -351,7 +351,7 @@
     <string name="activation_oneday_minutes_abbr">мин</string>
     <string name="activation_oneday_not_subscription">Қолжетімділік қосымша төлемдерсіз автоматты түрде аяқталады.</string>
     <string name="paywall_title">Dop Tep Premium</string>
-    <string name="paywall_subtitle">Ойыншылар статистикасы, голдарды дыбыстау, үздік ойыншылар мен чемпиондар — бәрі шектеусіз</string>
+    <string name="paywall_subtitle">Командалар мен ойыншылар статистикасы, голдарды дыбыстау, үздік ойыншылар — бәрі шектеусіз</string>
     <string name="paywall_feature_champions">Чемпиондар мен атақтар</string>
     <string name="paywall_feature_champions_desc">Жеңімпаз команда және әр ойыншыға берілетін атақ.</string>
     <string name="paywall_badge_best">Ең тиімді</string>
@@ -467,4 +467,5 @@
     <string name="team_color_brown">Қоңырлар</string>
     <string name="team_color_cyan">Көгілдірлер</string>
     <string name="premium_info_details">Толығырақ</string>
+    <string name="team_result_limited_text">Командалардың нәтижелері тек қосымшаның толық нұсқасында қолжетімді</string>
 </resources>

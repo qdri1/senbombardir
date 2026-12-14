@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.alimapps.senbombardir.R
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 import com.alimapps.senbombardir.data.source.HiddenColumnsStorage
 import com.alimapps.senbombardir.ui.model.BestPlayerUiModel
 import com.alimapps.senbombardir.ui.model.ChampionsUiModel
@@ -53,7 +54,6 @@ import com.alimapps.senbombardir.ui.screen.game.widget.bottomsheet.CustomizeColu
 import com.alimapps.senbombardir.ui.screen.game.widget.bottomsheet.PlayerResultBottomSheet
 import com.alimapps.senbombardir.ui.screen.game.widget.bottomsheet.TeamResultBottomSheet
 import com.alimapps.senbombardir.ui.screen.results.widget.GameResultsFunctionsBlock
-import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.koinInject
 
@@ -101,7 +101,7 @@ private fun GameResultsScreenContent(
         viewModel.effect.collectLatest { effect ->
             when (effect) {
                 is GameResultsEffect.CloseScreen -> navController.navigateUp()
-                is GameResultsEffect.OpenActivationScreen -> navController.navigate(NavigationItem.Activation.createRoute(AnalyticsSource.RESULTS))
+                is GameResultsEffect.OpenActivationScreen -> navController.navigate(NavigationItem.Activation.createRoute(effect.source))
                 is GameResultsEffect.ShowClearResultsConfirmationBottomSheet -> showClearResultsConfirmation = true
                 is GameResultsEffect.ShowBestPlayersBottomSheet -> bestPlayers = effect.bestPlayers
                 is GameResultsEffect.ShowChampionsBottomSheet -> champions = effect.champions
@@ -157,7 +157,9 @@ private fun GameResultsScreenContent(
                 if (uiState.teamUiModelList.size > 2) {
                     TeamsResultsBlock(
                         teamUiModelList = uiState.teamUiModelList,
+                        uiLimited = uiState.uiLimited,
                         onTeamResultClicked = { teamResultUiModel = it },
+                        onLockedClicked = { onAction(GameResultsAction.OnLockedBlockClicked(AnalyticsSource.TEAMS_TABLE)) },
                     )
                 }
 
@@ -169,6 +171,7 @@ private fun GameResultsScreenContent(
                         onPlayerResultClicked = { playerResultUiModel = it },
                         onRemovePlayerClicked = { onAction(GameResultsAction.OnRemovePlayerHistoryClicked(it)) },
                         onCustomizeClicked = { showCustomizeColumns = true },
+                        onLockedClicked = { onAction(GameResultsAction.OnLockedBlockClicked(AnalyticsSource.PLAYERS_TABLE)) },
                     )
                 }
 

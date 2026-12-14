@@ -25,7 +25,7 @@ sealed interface GameEffect : DebounceEffect {
     data object ShowFinishGameConfirmationBottomSheet : GameEffect
     data object ShowGoBackConfirmationBottomSheet : GameEffect
     data object ShowGameInfoBottomSheet : GameEffect
-    class OpenActivationScreen(val source: String) : GameEffect
+    class OpenActivationScreen(val source: String, val fromLimit: Boolean = false) : GameEffect
     class ShowBestPlayersBottomSheet(val bestPlayers: List<BestPlayerUiModel>) : GameEffect
     class ShowChampionsBottomSheet(val champions: ChampionsUiModel) : GameEffect
     class ShowGameHistoryBottomSheet(val gameHistory: List<GameHistoryEntryUiModel>) : GameEffect

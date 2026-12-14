@@ -26,8 +26,9 @@ sealed class NavigationItem(val route: String) {
     data object GameResults : NavigationItem("gameResults/{gameId}") {
         fun createRoute(gameId: Long) = "gameResults/$gameId"
     }
-    data object Activation : NavigationItem("activation?source={source}") {
-        fun createRoute(source: String) = "activation?source=$source"
+    data object Activation : NavigationItem("activation?source={source}&fromLimit={fromLimit}") {
+        /** [fromLimit]: the free limit is used up — the paywall preselects the 1-day plan. */
+        fun createRoute(source: String, fromLimit: Boolean = false) = "activation?source=$source&fromLimit=$fromLimit"
     }
     data object SoundSettings : NavigationItem("soundSettings")
 }

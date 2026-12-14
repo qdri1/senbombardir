@@ -21,6 +21,8 @@ sealed interface GameResultsAction {
 
     class OnFunctionClicked(val function: GameResultsFunction) : GameResultsAction
     data object OnActivateClicked : GameResultsAction
+    /** A locked block was tapped; [source] goes to paywall_viewed. */
+    class OnLockedBlockClicked(val source: String) : GameResultsAction
     class OnRemovePlayerHistoryClicked(val playerUiModel: PlayerUiModel) : GameResultsAction
     class OnRemovePlayerHistoryConfirmationClicked(val playerUiModel: PlayerUiModel) : GameResultsAction
 }

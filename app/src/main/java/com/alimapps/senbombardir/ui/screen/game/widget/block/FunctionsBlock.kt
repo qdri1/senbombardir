@@ -19,6 +19,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alimapps.senbombardir.R
+import com.alimapps.senbombardir.utils.analytics.AnalyticsSource
 import com.alimapps.senbombardir.ui.model.types.GameFunction
 import com.alimapps.senbombardir.ui.model.types.TeamColor
 import com.alimapps.senbombardir.ui.screen.game.GameAction
@@ -47,7 +48,7 @@ fun FunctionsBlock(
                     .background(MaterialTheme.colorScheme.surface)
                     .clickable {
                         if (isFunctionLimited) {
-                            onAction(GameAction.OnActivateClicked)
+                            onAction(GameAction.OnLockedBlockClicked(function.lockedSource()))
                         } else {
                             onAction(GameAction.OnFunctionClicked(function))
                         }
@@ -82,4 +83,12 @@ fun FunctionsBlock(
             }
         }
     }
+}
+
+/** Paywall source for a locked function (only best players, champions and history are ever locked). */
+private fun GameFunction.lockedSource(): String = when (this) {
+    GameFunction.BestPlayers -> AnalyticsSource.BEST_PLAYERS
+    GameFunction.Champions -> AnalyticsSource.CHAMPIONS
+    GameFunction.History -> AnalyticsSource.HISTORY
+    else -> AnalyticsSource.GAME
 }
