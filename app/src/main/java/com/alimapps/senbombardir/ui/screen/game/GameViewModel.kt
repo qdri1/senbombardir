@@ -2070,13 +2070,7 @@ class GameViewModel(
         }
     }
 
-    /** [source]: where exactly the paywall was opened from (AnalyticsSource entry point). */
     private fun openActivationScreen(source: String) {
-        if (isLive) {
-            setEffectSafely(GameEffect.ShowSnackbar(R.string.open_activation_screen_snackbar_text))
-            return
-        }
-
         setEffectSafely(
             GameEffect.OpenActivationScreen(
                 source = source,
