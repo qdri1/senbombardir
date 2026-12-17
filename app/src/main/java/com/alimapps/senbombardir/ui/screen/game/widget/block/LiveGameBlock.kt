@@ -1,5 +1,6 @@
 package com.alimapps.senbombardir.ui.screen.game.widget.block
 
+import com.alimapps.senbombardir.ui.model.GameHistoryEntryUiModel
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -177,6 +178,11 @@ fun LiveGameBlock(
             NextPlayingFooter(nextPlayingTeamsUiModelList)
         } else if (restTeamUiModelList.isNotEmpty()) {
             RestFooter(restTeamUiModelList)
+        } else if (gameUiModel?.teamQuantity?.isManual == true && uiState.lastPlayedGamesUiModelList.isNotEmpty()) {
+            LastPlayedFooter(
+                lastPlayedGames = uiState.lastPlayedGamesUiModelList,
+                onClick = { onAction(GameAction.OnLastPlayedGamesClicked) },
+            )
         }
     }
 }
@@ -581,6 +587,43 @@ private fun NextPlayingFooter(nextPlayingTeamsUiModelList: List<NextPlayingTeams
                     FooterTeamName("?", TextAlign.Start, Modifier.weight(1f))
                     ScoreboardTeamChip(null)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LastPlayedFooter(
+    lastPlayedGames: List<GameHistoryEntryUiModel>,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            ),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        ScoreboardDivider(title = stringResource(R.string.last_played_games))
+
+        lastPlayedGames.forEach { game ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                FooterTeamName(game.leftTeamName, TextAlign.End, Modifier.weight(1f))
+                ScoreboardTeamChip(game.leftTeamColor)
+                Text(
+                    text = "${game.leftTeamGoals} - ${game.rightTeamGoals}",
+                    color = Color.White.copy(alpha = 0.85f),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                ScoreboardTeamChip(game.rightTeamColor)
+                FooterTeamName(game.rightTeamName, TextAlign.Start, Modifier.weight(1f))
             }
         }
     }

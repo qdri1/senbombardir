@@ -1,6 +1,7 @@
 package com.alimapps.senbombardir.ui.screen.game
 
 import com.alimapps.senbombardir.domain.model.BillingType
+import com.alimapps.senbombardir.ui.model.GameHistoryEntryUiModel
 import com.alimapps.senbombardir.ui.model.GameUiModel
 import com.alimapps.senbombardir.ui.model.LiveGameUiModel
 import com.alimapps.senbombardir.ui.model.NextPlayingTeamsUiModel
@@ -14,6 +15,7 @@ data class GameUiState(
     val teamUiModelList: List<TeamUiModel> = emptyList(),
     val nextPlayingTeamsUiModelList: List<NextPlayingTeamsUiModel> = emptyList(),
     val restTeamUiModelList: List<TeamUiModel> = emptyList(),
+    val lastPlayedGamesUiModelList: List<GameHistoryEntryUiModel> = emptyList(),
     val playerUiModelList: List<PlayerUiModel> = emptyList(),
     val showLeftTeamOptionsDropdown: Boolean = false,
     val showRightTeamOptionsDropdown: Boolean = false,

@@ -463,4 +463,5 @@
     <string name="team_color_cyan">Голубые</string>
     <string name="premium_info_details">Подробнее</string>
     <string name="team_result_limited_text">Результаты команд доступны только в полной версии приложения</string>
+    <string name="last_played_games">Сыграли</string>
 </resources>

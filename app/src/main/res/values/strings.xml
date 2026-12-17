@@ -468,4 +468,5 @@
     <string name="team_color_cyan">Көгілдірлер</string>
     <string name="premium_info_details">Толығырақ</string>
     <string name="team_result_limited_text">Командалардың нәтижелері тек қосымшаның толық нұсқасында қолжетімді</string>
+    <string name="last_played_games">Ойнап болды</string>
 </resources>

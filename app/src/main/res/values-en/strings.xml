@@ -465,4 +465,5 @@
     <string name="team_color_cyan">Cyans</string>
     <string name="premium_info_details">Details</string>
     <string name="team_result_limited_text">Team results are available only in the full version of the app</string>
+    <string name="last_played_games">Played</string>
 </resources>

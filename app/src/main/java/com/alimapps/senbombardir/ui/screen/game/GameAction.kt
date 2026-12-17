@@ -64,7 +64,7 @@ sealed interface GameAction {
         val teamGoalsValue: Int,
     ) : GameAction
 
-    /** A locked block was tapped; [source] goes to paywall_viewed. */
     class OnLockedBlockClicked(val source: String) : GameAction
     data object OnPremiumBadgeClicked : GameAction
+    data object OnLastPlayedGamesClicked : GameAction
 }

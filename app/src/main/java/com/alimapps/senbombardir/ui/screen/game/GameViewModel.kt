@@ -209,14 +209,15 @@ class GameViewModel(
             is GameAction.OnLiveGameResultClicked -> onLiveGameResultClicked(action.liveGameResultUiModel)
             is GameAction.OnSaveLiveGameResultClicked -> onSaveLiveGameResultClicked(action.liveGameResultUiModel, action.teamGoalsValue)
             is GameAction.OnLockedBlockClicked -> openActivationScreen(source = action.source)
+            is GameAction.OnLastPlayedGamesClicked -> if (uiLimited) {
+                openActivationScreen(source = AnalyticsSource.HISTORY)
+            } else {
+                onHistoryClicked()
+            }
             is GameAction.OnPremiumBadgeClicked -> setEffectSafely(GameEffect.OpenActivationScreen(source = AnalyticsSource.GAME))
         }
     }
 
-    /**
-     * Voice-over for a player action, followed by its sound ([onComplete]).
-     * Each part can be switched off on the sound settings screen.
-     */
     private fun speak(text: String, onComplete: () -> Unit) {
         if (uiLimited) {
             return
@@ -317,13 +318,13 @@ class GameViewModel(
                 )
             }
             TeamQuantity.Team5, TeamQuantity.Team6, TeamQuantity.Team7, TeamQuantity.Team8, TeamQuantity.Team9, TeamQuantity.Team10, TeamQuantity.Team11, TeamQuantity.Team12 -> {
-                // Manual mode: no rotation, so there is no queue to show under the scoreboard.
                 setState(
                     uiState.value.copy(
                         restTeamUiModelList = emptyList(),
                         nextPlayingTeamsUiModelList = emptyList(),
                     )
                 )
+                setLastPlayedGames()
             }
         }
     }
@@ -601,6 +602,11 @@ class GameViewModel(
         }
         val players = uiState.value.playerUiModelList.filter { it.teamId == championTeam.id }
         setEffectSafely(GameEffect.ShowChampionsBottomSheet(champions = ChampionsUiModel.make(team = championTeam, players = players, score = score)))
+    }
+
+    private fun setLastPlayedGames() = viewModelScope.launch {
+        val lastPlayedGames = gameHistoryRepository.getGameHistory(gameId).takeLast(LAST_PLAYED_GAMES_COUNT).reversed()
+        setState(uiState.value.copy(lastPlayedGamesUiModelList = lastPlayedGames))
     }
 
     private fun onHistoryClicked() = viewModelScope.launch {
@@ -2203,4 +2209,8 @@ class GameViewModel(
         gameCount = gameCount,
         lastLeftTeamId = liveGameRepository.getLastLeftTeamId(gameId),
     )
+
+    private companion object {
+        const val LAST_PLAYED_GAMES_COUNT = 2
+    }
 }
