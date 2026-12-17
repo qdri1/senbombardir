@@ -60,6 +60,7 @@ import com.alimapps.senbombardir.ui.model.LiveGameUiModel
 import com.alimapps.senbombardir.ui.model.NextPlayingTeamsUiModel
 import com.alimapps.senbombardir.ui.model.TeamUiModel
 import com.alimapps.senbombardir.ui.model.types.GameRuleTeam3
+import com.alimapps.senbombardir.ui.model.types.GameRuleTeam4
 import com.alimapps.senbombardir.ui.model.types.TeamColor
 import com.alimapps.senbombardir.ui.model.types.TeamOption
 import com.alimapps.senbombardir.ui.model.types.TeamQuantity
@@ -422,8 +423,12 @@ private fun CenterDivider(
 
 private fun shouldShowStreak(gameUiModel: GameUiModel?): Boolean =
     when (gameUiModel?.teamQuantity) {
-        TeamQuantity.Team4 -> true
-        TeamQuantity.Team3 -> when (gameUiModel?.gameRule) {
+        TeamQuantity.Team4 -> when (gameUiModel.gameRule) {
+            GameRuleTeam4.ONLY_2_GAMES,
+            GameRuleTeam4.ROUND_ROBIN -> false
+            else -> true
+        }
+        TeamQuantity.Team3 -> when (gameUiModel.gameRule) {
             GameRuleTeam3.WINNER_STAY_3,
             GameRuleTeam3.WINNER_STAY_4,
             GameRuleTeam3.WINNER_STAY_UNLIMITED -> true
